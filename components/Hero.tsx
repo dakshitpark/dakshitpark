@@ -139,7 +139,7 @@ export default function Hero() {
               color: "#bae6fd", letterSpacing: "1.8px", textTransform: "uppercase",
               fontFamily: "'Plus Jakarta Sans', sans-serif",
             }}>
-              IT Solutions &amp; Managed Services — Jabalpur, MP
+              IT Solutions &amp; Managed Services
             </span>
           </div>
 

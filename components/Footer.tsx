@@ -54,8 +54,13 @@ const NAV_LINKS = {
     { label: "About Us",        href: "#about"   },
     { label: "Success Stories", href: "#success" },
     { label: "Why Choose Us",   href: "#why"     },
+    { 
+      label: "Careers",         
+      href: "mailto:dakshitpark@gmail.com?subject=Career Inquiry" 
+    },
     { label: "Contact",         href: "#contact" },
   ],
+
   Services: [
     { label: "IT Support",       href: "#services" },
     { label: "Network Solutions",href: "#services" },

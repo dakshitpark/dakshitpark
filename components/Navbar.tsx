@@ -17,35 +17,27 @@ const scrollTo = (href: string) => {
   }
 };
 
-const Logo = ({ atTop }: { atTop: boolean }) => (
+const Logo = () => (
   <a
     href="#"
     style={{
-      display: "flex", alignItems: "center", gap: 10,
-      textDecoration: "none", flexShrink: 0, padding: "0 8px",
+      display: "flex",
+      alignItems: "center",
+      textDecoration: "none",
+      flexShrink: 0,
+      padding: "0 8px",
     }}
   >
-    <div style={{
-      width: 36, height: 36,
-      background: "linear-gradient(135deg, #2563eb, #0ea5e9)",
-      borderRadius: 10,
-      display: "flex", alignItems: "center", justifyContent: "center",
-      boxShadow: "0 4px 12px rgba(37,99,235,0.35)",
-      flexShrink: 0,
-    }}>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" />
-      </svg>
-    </div>
-    <span style={{
-      fontSize: "1.05rem", fontWeight: 800,
-      color: atTop ? "#fff" : "#0f172a",
-      letterSpacing: "-0.3px",
-      fontFamily: "'Plus Jakarta Sans', sans-serif",
-      transition: "color 0.3s ease",
-    }}>
-      India<span style={{ color: "#2563eb" }}>Daksh</span>
-    </span>
+    <img
+      src="/Dakshlogo.png"
+      alt="IndiaDaksh"
+      style={{
+        height: 36,
+        width: "auto",
+        objectFit: "contain",
+        display: "block",
+      }}
+    />
   </a>
 );
 
@@ -94,10 +86,10 @@ export default function Navbar() {
         <div style={{
           display: "flex", alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 8px",
-          height: 60,
+          padding: "0 12px",
+          height: 64,
           borderRadius: 9999,
-          background: atTop ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.97)",
+          background: atTop ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.97)",
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
           border: atTop
@@ -109,7 +101,8 @@ export default function Navbar() {
           transition: "background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease",
         }}>
 
-          <Logo atTop={atTop} />
+          {/* Logo — original colors, no filter */}
+          <Logo />
 
           {/* Desktop Nav Links */}
           <ul className="nav-links-desktop" style={{
@@ -124,7 +117,7 @@ export default function Navbar() {
                     background: "none", border: "none", cursor: "pointer",
                     fontFamily: "'Plus Jakarta Sans', sans-serif",
                     fontSize: "0.875rem", fontWeight: 600,
-                    color: atTop ? "rgba(255,255,255,0.85)" : "#475569",
+                    color: atTop ? "rgba(255,255,255,0.88)" : "#475569",
                     padding: "8px 14px", borderRadius: 50,
                     transition: "color 0.2s, background 0.2s",
                     whiteSpace: "nowrap",
@@ -132,11 +125,11 @@ export default function Navbar() {
                   onMouseEnter={e => {
                     const b = e.currentTarget;
                     b.style.color = atTop ? "#fff" : "#2563eb";
-                    b.style.background = atTop ? "rgba(255,255,255,0.15)" : "#eff6ff";
+                    b.style.background = atTop ? "rgba(255,255,255,0.18)" : "#eff6ff";
                   }}
                   onMouseLeave={e => {
                     const b = e.currentTarget;
-                    b.style.color = atTop ? "rgba(255,255,255,0.85)" : "#475569";
+                    b.style.color = atTop ? "rgba(255,255,255,0.88)" : "#475569";
                     b.style.background = "none";
                   }}
                 >
@@ -243,23 +236,18 @@ export default function Navbar() {
             marginBottom: 20, paddingBottom: 16,
             borderBottom: "1px solid #f1f5f9",
           }}>
-            <a href="#" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-              <div style={{
-                width: 34, height: 34,
-                background: "linear-gradient(135deg,#2563eb,#0ea5e9)",
-                borderRadius: 9,
-                display: "flex", alignItems: "center", justifyContent: "center",
-              }}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="white" />
-                </svg>
-              </div>
-              <span style={{
-                fontSize: "1rem", fontWeight: 800, color: "#0f172a",
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-              }}>
-                India<span style={{ color: "#2563eb" }}>Daksh</span>
-              </span>
+            {/* Logo — original colors in mobile menu too */}
+            <a href="#" style={{ display: "flex", alignItems: "center", textDecoration: "none" }}>
+              <img
+                src="/Dakshlogo.png"
+                alt="IndiaDaksh"
+                style={{
+                  height: 32,
+                  width: "auto",
+                  objectFit: "contain",
+                  display: "block",
+                }}
+              />
             </a>
 
             <button
